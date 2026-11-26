@@ -178,6 +178,7 @@ p { margin: 0; }
 .maquinas figcaption { margin-top: .9rem; font-size: .95rem; opacity: .85; }
 .maquinas figcaption b { display: block; font: 600 1.45rem/1.1 var(--display); color: var(--naranja); margin-bottom: .3rem; }
 .software { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.14); }
+.nota-taller { max-width: 40rem; opacity: .85; }
 .software h3 { font-size: 1.5rem; margin-bottom: .9rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .6rem; }
 .chips span { border: 1px solid rgba(255,255,255,.28); padding: .45rem .85rem; border-radius: 2px; font: 500 .95rem var(--mono); }
@@ -332,11 +333,12 @@ textarea { min-height: 8rem; resize: vertical; }
       <article class="servicio">
         <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="16" width="14" height="12"/><path d="M18 19h18v6H18M36 17v10"/><circle cx="11" cy="22" r="3"/></svg>
         <div>
-          <h3>Manufactura CNC</h3>
+          <h3>Manufactura CNC y convencional</h3>
           <p>Fabricación de componentes con precisión y repetibilidad.</p>
           <ul>
             <li>Centro de torneado</li>
             <li>Centro de maquinado</li>
+            <li>Máquinas convencionales</li>
           </ul>
         </div>
       </article>
@@ -510,6 +512,10 @@ textarea { min-height: 8rem; resize: vertical; }
       </figure>
     </div>
     <div class="software">
+      <h3>Máquinas convencionales</h3>
+      <p class="nota-taller">Además del equipo CNC, contamos con máquinas convencionales para ajustes, reparaciones y piezas unitarias.</p>
+    </div>
+    <div class="software">
       <h3>Área de diseño · software</h3>
       <div class="chips">
         <span>Mastercam</span><span>SolidWorks</span><span>AutoCAD</span><span>ArtCAM</span><span>Inventor</span>
@@ -562,7 +568,7 @@ textarea { min-height: 8rem; resize: vertical; }
         <select id="servicio" name="servicio">
           <option>Diseño de molde</option>
           <option>Diseño de troquel</option>
-          <option>Manufactura CNC (torneado / maquinado)</option>
+          <option>Manufactura CNC o convencional</option>
           <option>Grabado / electroerosión</option>
           <option>Pieza especial</option>
           <option>Otro</option>
