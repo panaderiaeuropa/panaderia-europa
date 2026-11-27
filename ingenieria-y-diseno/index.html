@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ingeniería y Diseño</title>
+<meta name="description" content="Diseño y manufactura de moldes, troqueles y piezas especiales. 36 años de experiencia en la Ciudad de México.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: plano técnico. Bandas a todo lo ancho en el azul marino del logo, contenido
+   en una columna de 72rem, cotas y etiquetas monoespaciadas como en un dibujo de taller. */
+:root {
+  --papel: #eef0f5;       /* fondo, gris con matiz azul */
+  --lamina: #ffffff;      /* superficies */
+  --texto: #121a33;       /* texto principal */
+  --tenue: #535d74;       /* texto secundario */
+  --linea: #c8cede;       /* trazos y bordes */
+  --marino: #0f1d5c;      /* bandas oscuras, azul del logo */
+  --sobre-marino: #eaedf7;/* texto sobre bandas oscuras */
+  --naranja: #f2a03d;     /* acento del logo, sobre fondos oscuros y botones */
+  --naranja-texto: #b45f09; /* acento como texto sobre fondo claro */
+  --rojo: #e2361f;        /* punto del logo */
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --cuerpo: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ancho: 72rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #0c1230; --lamina: #131b42; --texto: #e2e6f2; --tenue: #9aa3bd;
+    --linea: #29325e; --marino: #080d26; --sobre-marino: #eaedf7;
+    --naranja: #f4a849; --naranja-texto: #f4a849;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --papel: #0c1230; --lamina: #131b42; --texto: #e2e6f2; --tenue: #9aa3bd;
+  --linea: #29325e; --marino: #080d26; --sobre-marino: #eaedf7;
+  --naranja: #f4a849; --naranja-texto: #f4a849;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--texto);
+  font: 400 1.0625rem/1.65 var(--cuerpo);
+}
+img, svg { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--naranja); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.05; margin: 0; text-wrap: balance; text-transform: uppercase; letter-spacing: .02em; }
+p { margin: 0; }
+
+.envoltura { max-width: var(--ancho); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.etiqueta { font: 500 .75rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--naranja-texto); }
+.oscura .etiqueta { color: var(--naranja); }
+
+/* Encabezado */
+.encabezado {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: var(--marino); color: var(--sobre-marino);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.encabezado .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.marca { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+.marca svg { width: 2.6rem; height: 2.6rem; flex: none; }
+.marca span { font: 600 1.35rem/1 var(--display); letter-spacing: .03em; text-transform: uppercase; }
+.marca small { display: block; font: 400 .68rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-top: .2rem; }
+.nav { display: flex; gap: 1.75rem; align-items: center; }
+.nav a { text-decoration: none; font-size: .95rem; opacity: .85; }
+.nav a:hover { opacity: 1; color: var(--naranja); }
+.nav .boton { opacity: 1; }
+.nav .boton:hover { color: var(--marino); }
+.menu-btn { display: none; background: none; border: 1px solid rgba(255,255,255,.25); color: inherit; border-radius: 4px; width: 2.75rem; height: 2.75rem; cursor: pointer; }
+.menu-btn svg { width: 1.3rem; height: 1.3rem; }
+@media (max-width: 860px) {
+  .menu-btn { display: inline-grid; place-items: center; }
+  .nav { position: absolute; inset: 100% 0 auto 0; background: var(--marino); flex-direction: column; align-items: stretch; gap: 0; padding: .5rem clamp(1rem, 4vw, 2rem) 1.25rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav a { padding: .85rem 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav .boton { margin-top: 1rem; text-align: center; border-bottom: 0; padding: .95rem 1.4rem; }
+  .nav:not(.abierta) { display: none; }
+}
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  font: 600 1rem/1 var(--cuerpo); text-decoration: none; cursor: pointer;
+  padding: .95rem 1.4rem; border-radius: 3px; border: 1.5px solid var(--naranja);
+  background: var(--naranja); color: #121a33;
+}
+.boton:hover { filter: brightness(1.06); }
+.boton.contorno { background: transparent; color: inherit; border-color: currentColor; }
+
+/* Portada */
+.portada { background: var(--marino); color: var(--sobre-marino); position: relative; overflow: hidden; }
+.portada::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .6;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.portada .envoltura { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; padding-block: clamp(3rem, 8vw, 6rem); }
+.portada h1 { font-size: clamp(2.3rem, 6vw, 4.1rem); font-weight: 700; margin-block: 1rem 1.25rem; }
+.portada h1 em { font-style: normal; color: var(--naranja); }
+.portada p.intro { max-width: 34rem; font-size: 1.125rem; opacity: .85; }
+.acciones { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
+.foto-portada { margin: 0; min-width: 0; }
+.foto-portada img { display: block; width: 100%; height: auto; border: 1px solid rgba(255,255,255,.18); }
+.foto-portada figcaption { font: 400 .78rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin-top: .75rem; }
+@media (max-width: 860px) {
+  .portada .envoltura { grid-template-columns: 1fr; gap: 2.5rem; }
+  .acciones .boton { flex: 1 1 14rem; }
+}
+.datos { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin-top: 2.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.14); }
+.datos div { font: 400 .78rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.datos b { display: block; font: 600 1.7rem/1.1 var(--display); letter-spacing: 0; text-transform: none; color: var(--naranja); margin-bottom: .2rem; }
+
+/* Secciones */
+.seccion { padding-block: clamp(3.5rem, 9vw, 6rem); }
+.seccion-cabeza { display: grid; gap: .9rem; max-width: 44rem; margin-bottom: clamp(2rem, 5vw, 3rem); }
+.seccion-cabeza h2 { font-size: clamp(2rem, 5vw, 3rem); }
+.seccion-cabeza p { color: var(--tenue); }
+.oscura { background: var(--marino); color: var(--sobre-marino); }
+.oscura .seccion-cabeza p { color: var(--sobre-marino); opacity: .75; }
+
+/* Servicios */
+.servicios { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0; border-top: 1px solid var(--linea); border-left: 1px solid var(--linea); background: var(--lamina); }
+.servicio { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1rem; align-items: start; min-width: 0; padding: 1.75rem 1.5rem; border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.servicio svg { width: 2.75rem; height: 2.75rem; color: var(--naranja-texto); }
+.servicio h3 { font-size: 1.55rem; margin-bottom: .45rem; }
+.servicio p { color: var(--tenue); font-size: .98rem; }
+.servicio ul { margin: .75rem 0 0; padding: 0; list-style: none; display: grid; gap: .3rem; }
+.servicio li { font-size: .95rem; padding-left: 1.1rem; position: relative; }
+.servicio li::before { content: ""; position: absolute; left: 0; top: .72em; width: .5rem; height: 2px; background: var(--naranja); }
+
+/* Galería: carrusel con la foto completa */
+.grupo-fotos { font-size: 1.5rem; margin-bottom: .35rem; }
+.grupo-nota { color: var(--tenue); margin-bottom: 1.1rem; }
+.controles + .grupo-fotos { margin-top: 3.5rem; }
+.carrusel { position: relative; }
+.pista { display: flex; align-items: flex-start; overflow-x: auto; overflow-y: hidden; transition: height .25s ease; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; background: var(--marino); }
+.pista::-webkit-scrollbar { display: none; }
+.diapositiva { flex: 0 0 100%; margin: 0; scroll-snap-align: center; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.diapositiva img { display: block; width: auto; height: auto; max-width: 100%; max-height: 78vh; }
+.diapositiva figcaption { font: 500 .85rem/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--sobre-marino); text-align: center; padding: .9rem 1rem 1.1rem; }
+.controles { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-top: 1rem; }
+.flecha { width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--naranja); color: #121a33; cursor: pointer; }
+.flecha svg { width: 1.3rem; height: 1.3rem; }
+.flecha:disabled { opacity: .35; cursor: default; }
+.contador { font: 500 .95rem var(--mono); color: var(--tenue); min-width: 5ch; text-align: center; margin: 0; }
+@media (max-width: 560px) {
+  .diapositiva figcaption { font-size: .75rem; }
+}
+
+/* Proceso */
+.proceso { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; counter-reset: paso; }
+.paso { counter-increment: paso; padding: 1.25rem 1.25rem 0 0; border-top: 2px solid var(--linea); position: relative; min-width: 0; }
+.paso::before { content: counter(paso, decimal-leading-zero); display: block; font: 500 .8rem var(--mono); color: var(--naranja-texto); margin-bottom: .75rem; }
+.paso::after { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; background: var(--naranja); border-radius: 50%; }
+.paso h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+.paso p { color: var(--tenue); font-size: .95rem; }
+@media (max-width: 900px) {
+  .proceso { grid-template-columns: 1fr; }
+  .paso { border-top: 0; border-left: 2px solid var(--linea); padding: 0 0 2rem 1.5rem; }
+  .paso::after { top: 0; left: -6px; }
+}
+
+/* Equipo y software */
+.maquinas { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem 1.5rem; }
+.maquinas figure { margin: 0; min-width: 0; }
+.maquinas img { display: block; width: 100%; height: auto; border: 1px solid rgba(255,255,255,.15); }
+.maquinas figcaption { margin-top: .9rem; font-size: .95rem; opacity: .85; }
+.maquinas figcaption b { display: block; font: 600 1.45rem/1.1 var(--display); color: var(--naranja); margin-bottom: .3rem; }
+.software { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.14); }
+.grupo { font-size: 1.5rem; margin-bottom: 1.25rem; }
+.maquinas + .grupo { margin-top: 3rem; }
+.software h3 { font-size: 1.5rem; margin-bottom: .9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chips span { border: 1px solid rgba(255,255,255,.28); padding: .45rem .85rem; border-radius: 2px; font: 500 .95rem var(--mono); }
+
+/* Nosotros */
+.nosotros { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.nosotros p + p { margin-top: 1rem; }
+.nosotros .texto { color: var(--tenue); max-width: 36rem; }
+.anios { display: flex; align-items: baseline; gap: .75rem; margin-bottom: 1.5rem; }
+.anios b { font: 700 clamp(4rem, 12vw, 6.5rem)/0.9 var(--display); color: var(--naranja-texto); }
+.anios span { font: 500 .8rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--tenue); }
+.principios { display: grid; gap: 1rem; }
+.principio { background: var(--lamina); border: 1px solid var(--linea); padding: 1.25rem 1.4rem; border-radius: 3px; }
+.principio h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+.principio p { color: var(--tenue); font-size: .97rem; }
+@media (max-width: 860px) { .nosotros { grid-template-columns: 1fr; } }
+
+/* Contacto */
+.contacto-banda { background: var(--lamina); border-top: 1px solid var(--linea); }
+.contacto { display: grid; grid-template-columns: .85fr 1.15fr; gap: 3rem; align-items: start; }
+.vias { display: grid; gap: 1.25rem; }
+.via { display: grid; gap: .2rem; }
+.via span { font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--tenue); }
+.via b, .via address { font-size: 1.05rem; font-weight: 600; font-style: normal; }
+.via a { font-size: .95rem; color: var(--naranja-texto); overflow-wrap: anywhere; }
+.via b a { font-size: 1.05rem; color: inherit; text-decoration: none; }
+.via b a:hover { color: var(--naranja-texto); }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; min-width: 0; }
+.campo { display: grid; gap: .35rem; min-width: 0; }
+.campo.ancho { grid-column: 1 / -1; }
+label { font: 500 .78rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--tenue); }
+input, select, textarea {
+  font: inherit; font-size: 1rem; color: var(--texto); background: var(--papel);
+  border: 1px solid var(--linea); border-radius: 3px; padding: .8rem .9rem; width: 100%;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--naranja); outline-offset: 0; border-color: var(--naranja); }
+textarea { min-height: 8rem; resize: vertical; }
+.form-pie { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.aviso { font-size: .95rem; color: var(--tenue); }
+.resumen { grid-column: 1 / -1; background: var(--papel); border: 1px dashed var(--naranja-texto); border-radius: 3px; padding: 1.25rem; display: grid; gap: .75rem; }
+.resumen pre { margin: 0; white-space: pre-wrap; font: 400 .9rem/1.5 var(--mono); overflow-wrap: anywhere; }
+@media (max-width: 860px) { .contacto { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { form { grid-template-columns: 1fr; } }
+
+/* Pie */
+.pie { background: var(--marino); color: var(--sobre-marino); padding-block: 2.5rem; font-size: .9rem; }
+.pie .envoltura { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: center; }
+.pie p { opacity: .7; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="23" fill="#0f1d5c" stroke="rgba(255,255,255,.25)"/>
+    <path d="M17 15h7.5a9.5 9.5 0 0 1 0 19H17z" fill="none" stroke="#f2a03d" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="13" cy="12" r="4.2" fill="#e2361f"/>
+  </symbol>
+</svg>
+
+<header class="encabezado">
+  <div class="envoltura">
+    <a class="marca" href="#inicio" aria-label="Ingeniería y Diseño, inicio">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <div>
+        <span>Ingeniería y Diseño</span>
+        <small>Moldes · troqueles · piezas especiales</small>
+      </div>
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nav" id="nav">
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#moldes">Moldes</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#taller">Equipo y software</a>
+      <a href="#nosotros">Nosotros</a>
+      <a class="boton" href="#contacto">Solicitar cotización</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="envoltura">
+    <div>
+      <p class="etiqueta">Ciudad de México · Más de 36 años</p>
+      <h1>Diseño y manufactura de <em>moldes, troqueles</em> y piezas especiales</h1>
+      <p class="intro">Soluciones de manufactura de alta calidad y precisión, adaptadas a las especificaciones de cada industria. Diseñamos por computadora y fabricamos en centros CNC de torneado y maquinado.</p>
+      <div class="acciones">
+        <a class="boton" href="#contacto">Solicitar cotización</a>
+        <a class="boton contorno" href="#servicios">Ver servicios</a>
+      </div>
+      <div class="datos">
+        <div><b>+36 años</b>en la industria metalmecánica</div>
+        <div><b>CAD / CAM</b>diseño por computadora</div>
+        <div><b>CNC</b>torneado y maquinado</div>
+      </div>
+    </div>
+    <figure class="foto-portada">
+      <img src="img/molde-soplado.jpg" alt="Molde de soplado de dos cavidades para botella de 500 ml, con escala graduada grabada en la cavidad" width="1004" height="923">
+      <figcaption>Molde de soplado · 2 cavidades · botella de 500 ml</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="seccion" id="servicios">
+  <div class="envoltura">
+    <div class="seccion-cabeza">
+      <p class="etiqueta">Servicios</p>
+      <h2>Lo que diseñamos y fabricamos</h2>
+      <p>Puedes encargarnos el proyecto completo o solo la parte que necesites: el diseño, el maquinado o la pieza.</p>
+    </div>
+    <div class="servicios">
+      <article class="servicio">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="8" width="36" height="24"/><path d="M16 38h12M22 32v6M12 26l8-10 6 6 6-8"/></svg>
+        <div>
+          <h3>Diseño por computadora CAD/CAM</h3>
+          <p>Modelado 3D, planos de fabricación y programación de las trayectorias de maquinado.</p>
+        </div>
+      </article>
+      <article class="servicio">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="32" height="14"/><rect x="6" y="24" width="32" height="14"/><path d="M15 20v-6h14v6M18 24v5h8v-5"/></svg>
+        <div>
+          <h3>Diseño de moldes</h3>
+          <p>Moldes a la medida según el material y el proceso de tu pieza.</p>
+          <ul>
+            <li>Compresión de baquelita</li>
+            <li>Inyección de plástico</li>
+            <li>Inyección de aluminio</li>
+            <li>Inyección de zamak</li>
+            <li>Soplado</li>
+          </ul>
+        </div>
+      </article>
+      <article class="servicio">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h28v10H8zM22 16v6M8 38h28v-8H8z"/><path d="M14 30l8-8 8 8"/></svg>
+        <div>
+          <h3>Diseño de troqueles</h3>
+          <p>Troqueles para corte y formado de lámina.</p>
+          <ul>
+            <li>Progresivos</li>
+            <li>Dobladores</li>
+            <li>Compuestos</li>
+            <li>De estampado</li>
+          </ul>
+        </div>
+      </article>
+      <article class="servicio">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="16" width="14" height="12"/><path d="M18 19h18v6H18M36 17v10"/><circle cx="11" cy="22" r="3"/></svg>
+        <div>
+          <h3>Manufactura CNC y convencional</h3>
+          <p>Fabricación de componentes con precisión y repetibilidad.</p>
+          <ul>
+            <li>Centro de torneado</li>
+            <li>Centro de maquinado</li>
+            <li>Máquinas convencionales</li>
+            <li>Rectificado de superficies planas</li>
+          </ul>
+        </div>
+      </article>
+      <article class="servicio">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 4v14M16 18h12v6H16zM22 24l-3 6 6 2-3 6"/><path d="M8 40h28"/></svg>
+        <div>
+          <h3>Grabados y electroerosión</h3>
+          <p>Electroerosión por penetración para cavidades, detalles finos y grabados en acero endurecido.</p>
+        </div>
+      </article>
+      <article class="servicio">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 4l16 9v18l-16 9-16-9V13z"/><path d="M6 13l16 9 16-9M22 22v18"/></svg>
+        <div>
+          <h3>Piezas especiales</h3>
+          <p>Piezas únicas o en lotes cortos fabricadas a partir de tu plano, tu modelo 3D o una muestra.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="trabajos" style="padding-top:0">
+  <div class="envoltura">
+    <div class="seccion-cabeza">
+      <p class="etiqueta">Nuestro trabajo</p>
+      <h2>Piezas hechas en nuestro taller</h2>
+      <p>Desliza o usa las flechas para ver cada foto.</p>
+    </div>
+    <h3 class="grupo-fotos">Trabajos más laboriosos</h3>
+    <p class="grupo-nota">Electroerosión, grabados, pulido espejo y piezas de alta precisión.</p>
+    <div class="carrusel" data-carrusel>
+    <div class="pista" tabindex="0" aria-label="Trabajos más laboriosos, desliza para ver más">
+      <figure class="diapositiva">
+        <img src="img/electroerosion-trabajando.jpg" alt="Electrodo de electroerosión sobre un inserto de molde sumergido en dieléctrico" width="1004" height="1339" loading="lazy">
+        <figcaption>Electroerosión por penetración en un inserto</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/insertos-grabados.jpg" alt="Ocho insertos circulares con el mismo grabado, acomodados en una charola" width="1100" height="1456" loading="lazy">
+        <figcaption>Lote de insertos grabados</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/componentes-pulidos.jpg" alt="Charola con decenas de componentes torneados y pulidos a espejo" width="1100" height="1945" loading="lazy">
+        <figcaption>Componentes pulidos a espejo</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/electrodo-cobre.jpg" alt="Electrodo de cobre ranurado junto a la placa de acero que va a erosionar, con sus medidas marcadas" width="1100" height="1456" loading="lazy">
+        <figcaption>Electrodo de cobre para electroerosión</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/corazones-pernos.jpg" alt="Corazones torneados y pulidos con pernos en la punta" width="1100" height="1456" loading="lazy">
+        <figcaption>Corazones pulidos con pernos</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/inserto-detalle.jpg" alt="Acercamiento a un inserto torneado con grabado de flechas y tapa" width="1100" height="1456" loading="lazy">
+        <figcaption>Detalle del grabado en un inserto</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/pulido-detalle.jpg" alt="Acercamiento a componentes cónicos pulidos a espejo" width="1100" height="1945" loading="lazy">
+        <figcaption>Detalle del pulido espejo</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/diseno-mastercam.jpg" alt="Diseño de una pieza perforada en forma de bolsa en Mastercam" width="960" height="890" loading="lazy">
+        <figcaption>Diseño de pieza en Mastercam</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/plano-cad.jpg" alt="Plano 2D de una placa con cotas de 151 por 100 mm en la pantalla de la computadora" width="1100" height="762" loading="lazy">
+        <figcaption>Plano de placa en CAD</figcaption>
+      </figure>
+    </div>
+    </div>
+    <div class="controles">
+      <button type="button" class="flecha" data-anterior aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <p class="contador" aria-live="polite">1 / 9</p>
+      <button type="button" class="flecha" data-siguiente aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <h3 class="grupo-fotos">Piezas sencillas</h3>
+    <p class="grupo-nota">Torneado, roscado y producción en serie.</p>
+    <div class="carrusel" data-carrusel>
+    <div class="pista" tabindex="0" aria-label="Piezas sencillas, desliza para ver más">
+      <figure class="diapositiva">
+        <img src="img/piezas-roscadas.jpg" alt="Piezas de acero torneadas con rosca, frente al torno CNC" width="720" height="1280" loading="lazy">
+        <figcaption>Piezas roscadas en el centro de torneado</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/piezas-brida.jpg" alt="Cinco piezas torneadas con brida y barrenos sobre el banco de trabajo" width="1100" height="816" loading="lazy">
+        <figcaption>Piezas especiales con brida</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/anillos-roscados.jpg" alt="Tres anillos torneados con rosca interior y barrenos" width="1100" height="1456" loading="lazy">
+        <figcaption>Anillos roscados</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/roscado-torno.jpg" alt="Flecha siendo roscada dentro del centro de torneado, con la torreta de herramientas al fondo" width="1100" height="1456" loading="lazy">
+        <figcaption>Roscado en el centro de torneado</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/corazones-anillos.jpg" alt="Dos corazones escalonados y dos anillos torneados sobre el banco" width="1100" height="1945" loading="lazy">
+        <figcaption>Juego de corazones y anillos</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/piezas-torneadas.jpg" alt="Seis piezas torneadas escalonadas y pulidas sobre un escritorio" width="1100" height="816" loading="lazy">
+        <figcaption>Piezas torneadas y pulidas</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/piezas-serie.jpg" alt="Charola con más de veinte piezas torneadas iguales" width="1100" height="1945" loading="lazy">
+        <figcaption>Producción en serie de piezas torneadas</figcaption>
+      </figure>
+    </div>
+    </div>
+    <div class="controles">
+      <button type="button" class="flecha" data-anterior aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <p class="contador" aria-live="polite">1 / 7</p>
+      <button type="button" class="flecha" data-siguiente aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="moldes" style="padding-top:0">
+  <div class="envoltura">
+    <div class="seccion-cabeza">
+      <p class="etiqueta">Moldes</p>
+      <h2>Moldes del diseño al acero</h2>
+      <p>Moldes de inyección y soplado: diseño 3D, cavidades, corazones y placas terminadas.</p>
+    </div>
+    <div class="carrusel" data-carrusel>
+    <div class="pista" tabindex="0" aria-label="Moldes, desliza para ver más">
+      <figure class="diapositiva">
+        <img src="img/molde-pieza.jpg" alt="Molde abierto con la pieza de metal en la cavidad y la pieza de plástico terminada a un lado" width="1100" height="1456" loading="lazy">
+        <figcaption>Molde con la pieza moldeada</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/molde-inyeccion.jpg" alt="Molde de inyección abierto mostrando la cavidad, el corazón y las guías" width="1100" height="1456" loading="lazy">
+        <figcaption>Molde de inyección terminado</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/diseno-3d-cotas.jpg" alt="Modelo 3D de un molde con columnas guía y cotas de fabricación en pantalla" width="1100" height="1017" loading="lazy">
+        <figcaption>Diseño 3D con cotas de fabricación</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/cavidad-corazon.jpg" alt="Dos placas de acero con la cavidad y el corazón de un molde recién maquinados" width="960" height="1280" loading="lazy">
+        <figcaption>Cavidad y corazón maquinados</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/molde-soplado-2.jpg" alt="Molde de soplado abierto con dos cavidades en forma de botella" width="1100" height="1456" loading="lazy">
+        <figcaption>Molde de soplado de 2 cavidades</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/pieza-electrodos.jpg" alt="Pieza de plástico, dos electrodos de cobre y las dos mitades de la cavidad del molde" width="1100" height="1456" loading="lazy">
+        <figcaption>Pieza, electrodos y cavidad del molde</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/molde-engrane.jpg" alt="Placas de molde con cavidad en forma de engrane al centro" width="1100" height="1456" loading="lazy">
+        <figcaption>Molde para pieza tipo engrane</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/diseno-cad.jpg" alt="Modelo 3D explosionado de un molde de inyección con placas, guías y corazones" width="1004" height="708" loading="lazy">
+        <figcaption>Diseño 3D de un molde de inyección</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/molde-4-cavidades.jpg" alt="Placa de molde de cuatro cavidades con logotipo grabado en cada cavidad y canales de alimentación en cruz" width="1004" height="848" loading="lazy">
+        <figcaption>Placa de molde de 4 cavidades con grabado</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/cavidad-corazon-2.jpg" alt="Vista superior de las placas de cavidad y corazón lado a lado" width="960" height="900" loading="lazy">
+        <figcaption>Placas de cavidad y corazón</figcaption>
+      </figure>
+      <figure class="diapositiva">
+        <img src="img/placas-molde.jpg" alt="Juegos de placas de molde maquinadas sobre el banco de trabajo" width="1100" height="1456" loading="lazy">
+        <figcaption>Placas de molde maquinadas</figcaption>
+      </figure>
+    </div>
+    </div>
+    <div class="controles">
+      <button type="button" class="flecha" data-anterior aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <p class="contador" aria-live="polite">1 / 11</p>
+      <button type="button" class="flecha" data-siguiente aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="proceso" style="padding-top:0">
+  <div class="envoltura">
+    <div class="seccion-cabeza">
+      <p class="etiqueta">Cómo trabajamos</p>
+      <h2>Del plano a la pieza terminada</h2>
+    </div>
+    <ol class="proceso">
+      <li class="paso"><h3>Revisión</h3><p>Analizamos tu pieza, plano o muestra y el proceso en que se va a usar.</p></li>
+      <li class="paso"><h3>Diseño CAD</h3><p>Modelo 3D y planos del molde, troquel o pieza para que los apruebes.</p></li>
+      <li class="paso"><h3>Programación CAM</h3><p>Generamos las trayectorias para los centros de torneado y maquinado.</p></li>
+      <li class="paso"><h3>Manufactura</h3><p>Maquinado, electroerosión, ajuste y armado en nuestro taller.</p></li>
+      <li class="paso"><h3>Prueba y entrega</h3><p>Verificamos medidas y funcionamiento antes de entregarte.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="seccion oscura" id="taller">
+  <div class="envoltura">
+    <div class="seccion-cabeza">
+      <p class="etiqueta">Equipo y software</p>
+      <h2>Nuestro taller</h2>
+      <p>Máquinas CNC, convencionales y de electroerosión en el mismo taller donde diseñamos, con el mismo equipo de trabajo.</p>
+    </div>
+    <h3 class="grupo">Equipo CNC y electroerosión</h3>
+    <div class="maquinas">
+      <figure>
+        <img src="img/torno-haas.jpg" alt="Centro de torneado HAAS SL-10 en el taller" width="497" height="485" loading="lazy">
+        <figcaption><b>HAAS SL-10</b>Centro de torneado CNC · piezas cilíndricas, flechas y bujes</figcaption>
+      </figure>
+      <figure>
+        <img src="img/fadal-vmc-2216.jpg" alt="Centro de maquinado vertical Fadal VMC-2216 con las puertas abiertas" width="1004" height="804" loading="lazy">
+        <figcaption><b>Fadal VMC-2216</b>Centro de maquinado vertical · 10,000 rpm · 20 HP · placas, cavidades y corazones</figcaption>
+      </figure>
+      <figure>
+        <img src="img/haas-vf5.jpg" alt="Centro de maquinado vertical HAAS VF-5 con su panel de control" width="1000" height="754" loading="lazy">
+        <figcaption><b>HAAS VF-5</b>Centro de maquinado vertical CNC · piezas y placas de gran tamaño</figcaption>
+      </figure>
+      <figure>
+        <img src="img/fresadora-viwa.jpg" alt="Fresadora VIWA con motores en los ejes y monitor de control" width="1000" height="1331" loading="lazy">
+        <figcaption><b>Fresadora VIWA</b>Fresadora con control CNC · placas, cajas y barrenos</figcaption>
+      </figure>
+      <figure>
+        <img src="img/electroerosionadora.jpg" alt="Máquina electroerosionadora por penetración con su mesa de trabajo" width="1004" height="1002" loading="lazy">
+        <figcaption><b>Electroerosionadora</b>Electroerosión por penetración · grabados y detalles finos en acero templado</figcaption>
+      </figure>
+    </div>
+    <h3 class="grupo">Máquinas convencionales y medición</h3>
+    <div class="maquinas">
+      <figure>
+        <img src="img/fresadora-bridgeport.jpg" alt="Fresadora Bridgeport convencional con prensa en la mesa y lector digital de posición" width="1000" height="1777" loading="lazy">
+        <figcaption><b>Fresadora Bridgeport</b>Fresadora convencional con lector digital · ajustes, reparaciones y piezas unitarias</figcaption>
+      </figure>
+      <figure>
+        <img src="img/afiladora.jpg" alt="Afiladora de herramientas color verde con cabezal portacortador" width="1000" height="847" loading="lazy">
+        <figcaption><b>Afiladora de herramientas</b>Afilado de cortadores y brocas en el propio taller</figcaption>
+      </figure>
+      <figure>
+        <img src="img/rectificadora-rockwell.jpg" alt="Rectificadora de superficies planas Rockwell/Delta con mesa magnética" width="1000" height="1335" loading="lazy">
+        <figcaption><b>Rectificadora Rockwell/Delta</b>Rectificadora de superficies planas · acabado y medida final en placas e insertos</figcaption>
+      </figure>
+      <figure>
+        <img src="img/instrumentos-medicion.jpg" alt="Alturímetro digital, indicadores de carátula, micrómetro de interiores y calibradores sobre una mesa" width="999" height="736" loading="lazy">
+        <figcaption><b>Instrumentos de medición</b>Alturímetro digital, indicadores de carátula y calibradores para verificar cada pieza</figcaption>
+      </figure>
+    </div>
+    <div class="software">
+      <h3>Área de diseño · software</h3>
+      <div class="chips">
+        <span>Mastercam</span><span>SolidWorks</span><span>AutoCAD</span><span>ArtCAM</span><span>Inventor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="nosotros">
+  <div class="envoltura nosotros">
+    <div>
+      <div class="seccion-cabeza">
+        <p class="etiqueta">La empresa</p>
+        <h2>Ingeniería y Diseño</h2>
+      </div>
+      <div class="anios"><b>36</b><span>años diseñando<br>y fabricando</span></div>
+      <div class="texto">
+        <p>Somos una empresa dedicada al desarrollo de soluciones de manufactura de alta calidad y precisión, adaptándonos a las especificaciones y necesidades únicas de cada industria. Con más de 36 años de experiencia en la industria metalmecánica, nos enfocamos en brindar soluciones personalizadas que no solo cumplan, sino que superen las expectativas de nuestros clientes.</p>
+        <p>Nuestro compromiso con la calidad, la innovación y el servicio al cliente nos ha permitido establecer relaciones duraderas con nuestros clientes y posicionarnos como un socio en el sector.</p>
+      </div>
+    </div>
+    <div class="principios">
+      <div class="principio"><h3>Misión</h3><p>Ser parte del equipo de trabajo de cada uno de nuestros clientes, con la confianza de que Ingeniería y Diseño siempre brindará lo mejor en especificaciones de calidad, precisión y tiempo para satisfacer las necesidades del sector industrial.</p></div>
+      <div class="principio"><h3>Objetivo</h3><p>Trabajar en colaboración con nuestros clientes para entender sus necesidades y desarrollar soluciones personalizadas que se adapten a sus requerimientos específicos. Con nuestra experiencia y conocimientos, nos comprometemos a entregar resultados de alta calidad.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion contacto-banda" id="contacto">
+  <div class="envoltura contacto">
+    <div>
+      <div class="seccion-cabeza">
+        <p class="etiqueta">Cotización</p>
+        <h2>Cuéntanos qué necesitas fabricar</h2>
+        <p>Con un plano, un archivo 3D o una foto de la pieza te damos una primera estimación.</p>
+      </div>
+      <div class="vias">
+        <div class="via"><span>Teléfonos</span><b><a href="tel:+525561329764">55 6132 9764</a></b><b><a href="tel:+525548642394">55 4864 2394</a></b></div>
+        <div class="via"><span>Leonardo Naranjo</span><b><a href="mailto:iydnaranjo@gmail.com">iydnaranjo@gmail.com</a></b></div>
+        <div class="via"><span>Enrique Naranjo</span><b><a href="mailto:enriquenaranjo5@gmail.com">enriquenaranjo5@gmail.com</a></b></div>
+      </div>
+    </div>
+    <form id="form-cotizacion" novalidate>
+      <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+      <div class="campo"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization"></div>
+      <div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
+      <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel"></div>
+      <div class="campo ancho">
+        <label for="servicio">Servicio</label>
+        <select id="servicio" name="servicio">
+          <option>Diseño de molde</option>
+          <option>Diseño de troquel</option>
+          <option>Manufactura CNC o convencional</option>
+          <option>Grabado / electroerosión</option>
+          <option>Pieza especial</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="campo ancho"><label for="detalle">Descripción</label><textarea id="detalle" name="detalle" placeholder="Material, medidas aproximadas, cantidad de piezas, proceso (inyección, soplado, troquelado…)" required></textarea></div>
+      <div class="form-pie">
+        <button class="boton" type="submit">Preparar solicitud</button>
+        <p class="aviso" id="aviso" role="status"></p>
+      </div>
+      <div class="resumen" id="resumen" hidden>
+        <p>Tu solicitud está lista. Cópiala para mandarla por WhatsApp o correo.</p>
+        <pre id="resumen-texto"></pre>
+        <div class="acciones" style="margin-top:0">
+          <button class="boton" type="button" id="copiar">Copiar texto</button>
+          <a class="boton contorno" id="enviar-correo" href="#" hidden>Abrir en mi correo</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span>Ingeniería y Diseño</span></a>
+    <p>Diseño y manufactura de moldes, troqueles y piezas especiales. © <span id="anio">2026</span></p>
+  </div>
+</footer>
+
+<script>
+// Datos de contacto: llénalos aquí y se actualizan en toda la página.
+const CONTACTO = {
+  correo: 'iydnaranjo@gmail.com' // a este correo llegan las solicitudes del formulario
+};
+
+document.getElementById('anio').textContent = new Date().getFullYear();
+
+// Menú móvil
+const menuBtn = document.getElementById('menu-btn');
+const nav = document.getElementById('nav');
+menuBtn.addEventListener('click', () => {
+  const abierta = nav.classList.toggle('abierta');
+  menuBtn.setAttribute('aria-expanded', abierta);
+  menuBtn.setAttribute('aria-label', abierta ? 'Cerrar menú' : 'Abrir menú');
+});
+nav.addEventListener('click', e => {
+  if (e.target.closest('a')) { nav.classList.remove('abierta'); menuBtn.setAttribute('aria-expanded', 'false'); }
+});
+
+// Formulario: arma el mensaje para copiarlo o enviarlo por correo
+const form = document.getElementById('form-cotizacion');
+const aviso = document.getElementById('aviso');
+const resumen = document.getElementById('resumen');
+const resumenTexto = document.getElementById('resumen-texto');
+const enviarCorreo = document.getElementById('enviar-correo');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  const faltan = [];
+  if (!d.nombre.trim()) faltan.push('nombre');
+  if (!/^\S+@\S+\.\S+$/.test(d.correo.trim())) faltan.push('un correo válido');
+  if (!d.detalle.trim()) faltan.push('la descripción');
+  if (faltan.length) { aviso.textContent = 'Falta ' + faltan.join(', ') + '.'; resumen.hidden = true; return; }
+  aviso.textContent = '';
+  const texto =
+`Solicitud de cotización: ${d.servicio}
+Nombre: ${d.nombre}${d.empresa ? '\nEmpresa: ' + d.empresa : ''}
+Correo: ${d.correo}${d.telefono ? '\nTeléfono: ' + d.telefono : ''}
+
+${d.detalle}`;
+  resumenTexto.textContent = texto;
+  if (CONTACTO.correo) {
+    enviarCorreo.href = 'mailto:' + CONTACTO.correo + '?subject=' + encodeURIComponent('Cotización: ' + d.servicio) + '&body=' + encodeURIComponent(texto);
+    enviarCorreo.hidden = false;
+  }
+  resumen.hidden = false;
+});
+document.getElementById('copiar').addEventListener('click', () => {
+  const btn = document.getElementById('copiar');
+  navigator.clipboard.writeText(resumenTexto.textContent)
+    .then(() => { btn.textContent = 'Copiado'; })
+    .catch(() => {
+      const r = document.createRange(); r.selectNodeContents(resumenTexto);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Texto seleccionado';
+    });
+});
+
+// Galerías: un carrusel por grupo de fotos
+document.querySelectorAll('[data-carrusel]').forEach(carrusel => {
+  const pista = carrusel.querySelector('.pista');
+  const controles = carrusel.nextElementSibling;
+  const anterior = controles.querySelector('[data-anterior]');
+  const siguiente = controles.querySelector('[data-siguiente]');
+  const contador = controles.querySelector('.contador');
+  const diapositivas = [...pista.querySelectorAll('.diapositiva')];
+  const actual = () => Math.round(pista.scrollLeft / pista.clientWidth);
+  function actualizar() {
+    const total = diapositivas.length, i = Math.min(actual(), total - 1);
+    contador.textContent = (i + 1) + ' / ' + total;
+    anterior.disabled = i <= 0;
+    siguiente.disabled = i >= total - 1;
+    pista.style.height = diapositivas[i].offsetHeight + 'px';
+  }
+  anterior.addEventListener('click', () => pista.scrollBy({ left: -pista.clientWidth }));
+  siguiente.addEventListener('click', () => pista.scrollBy({ left: pista.clientWidth }));
+  pista.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); anterior.click(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); siguiente.click(); }
+  });
+  let espera;
+  pista.addEventListener('scroll', () => { clearTimeout(espera); espera = setTimeout(actualizar, 60); });
+  window.addEventListener('resize', actualizar);
+  diapositivas.forEach(d => d.querySelector('img').addEventListener('load', actualizar));
+  actualizar();
+});
+</script>
+</body>
+</html>
